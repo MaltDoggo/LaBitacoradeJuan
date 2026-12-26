@@ -354,6 +354,7 @@ function Hero() {
       <div className="gm-hero-inner relative mx-auto max-w-6xl px-5 py-12 md:py-20">
         <div className="gm-hero-copy animate-rise">
           <p className="gm-eyebrow"><span className="gm-status-dot" /> {es ? "PORTAFOLIO ACADÉMICO · PERÚ" : "ACADEMIC PORTFOLIO · PERU"}</p>
+          {galleryUrl("foto-perfil-juan-2026.jpeg")&&<img className="mb-5 h-24 w-24 rounded-full border-4 border-white/80 object-cover object-[center_32%] shadow-lg sm:h-28 sm:w-28" src={galleryUrl("foto-perfil-juan-2026.jpeg")!} alt={es?"Foto de perfil de Juan de Dios":"Juan de Dios profile photo"} loading="eager" decoding="async"/>}
           <h1 className="gm-display">{nombre}<span>.</span></h1>
           <p className="gm-role">{t.persona.rol}</p>
           <p className="gm-subtitle">{t.persona.subtitulo}</p>
@@ -827,7 +828,7 @@ function Trayectoria() {
 
 
 // Gallery assets are discovered at build time; no broken links while uploads are pending.
-const galleryFiles = import.meta.glob(["./media/*.{jpg,jpeg,png,webp,mp4}", "../*.{jpg,jpeg,png,webp,mp4}"], { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const galleryFiles = import.meta.glob(["./media/*.{jpg,jpeg,png,webp,mp4,pdf}", "../*.{jpg,jpeg,png,webp,mp4,pdf}"], { eager: true, query: "?url", import: "default" }) as Record<string, string>;
 const galleryItems = [
   { file: "fep-grupo.jpg", es: "XXXI Congreso Nacional de la FEP", en: "31st FEP National Congress", group: "fep", video: false },
   { file: "fep-congreso.mp4", es: "Registro del Congreso Nacional", en: "National Congress footage", group: "fep", video: true },
@@ -882,6 +883,8 @@ function Coneia() {
   const es=lang==="es";
   const logo=galleryUrl("coneia-logo.png");
   const certificate=galleryUrl("coneia-certificado.jpg");
+  const forumCertificate=galleryUrl("constancia-foro-panel-2026.pdf");
+  const distinctionCertificate=galleryUrl("constancia-coneia-distincion.jpeg");
   const photos=[
     ["apertura","Apertura del XXV CONEIA","Opening of the 25th CONEIA","congress"],
     ["encuentro","Encuentros durante el congreso","Meetings during the congress","portrait"],
@@ -909,6 +912,8 @@ function Coneia() {
         {videos.length>0&&<div className="gm-fep-videos"><p className="gm-mini-label">{es?"REGISTRO AUDIOVISUAL":"VIDEO RECORD"}</p><div className="gm-fep-video-grid">{videos.map(p=><figure key={p.file}><video src={p.url} controls playsInline preload="metadata" aria-label={p.title}/><figcaption>{p.title}</figcaption></figure>)}</div></div>}
         {extra.length>0&&<details className="gm-tabues-more"><summary>{es?"Más recuerdos del CONEIA":"More CONEIA memories"} <span aria-hidden="true">＋</span></summary><div className="gm-fep-extra">{extra.map(p=><figure key={p.file}><a href={p.url} target="_blank" rel="noopener noreferrer"><img src={p.url} alt={p.title} loading="lazy" decoding="async"/></a><figcaption>{p.title}</figcaption></figure>)}</div></details>}
         {certificate&&<div className="mt-5 rounded-xl border border-border p-4 flex flex-wrap items-center gap-4"><a href={certificate} target="_blank" rel="noopener noreferrer" className="shrink-0"><img src={certificate} alt={es?"Certificado de asistencia y participación XXV CONEIA":"25th CONEIA attendance and participation certificate"} className="w-40 max-w-full rounded-md border border-border object-contain" loading="lazy"/></a><div className="min-w-0 flex-1"><p className="gm-mini-label">{es?"EVIDENCIA ACADÉMICA":"ACADEMIC RECORD"}</p><h4 className="font-semibold">{es?"Certificado de asistencia y participación":"Attendance and participation certificate"}</h4><p className="text-sm text-muted-foreground mt-2">{es?"Universidad Nacional San Cristóbal de Huamanga · Emitido el 19 de noviembre de 2026. Congreso respaldado por la Resolución Rectoral N.º 798-2026-UNSCH-R.":"Universidad Nacional San Cristóbal de Huamanga · Issued November 19, 2026. Congress supported by Rectoral Resolution No. 798-2026-UNSCH-R."}</p><a href={certificate} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-primary underline">{es?"Ver certificado ↗":"View certificate ↗"}</a></div></div>}
+        {forumCertificate&&<div className="mt-4 rounded-xl border border-border p-4 flex flex-wrap items-center gap-4"><div className="min-w-0 flex-1"><p className="gm-mini-label">{es?"CONSTANCIA ACADÉMICA":"ACADEMIC CERTIFICATE"}</p><h4 className="font-semibold">{es?"Asistencia al foro-panel «Análisis, realidad y desafíos de los programas sociales en Moquegua»":"Attendance at the panel forum “Analysis, reality and challenges of social programs in Moquegua”"}</h4><p className="text-sm text-muted-foreground mt-2">{es?"Escuela Profesional de Gestión Pública y Desarrollo Social · 18 de noviembre de 2026 · 2 horas académicas.":"Professional School of Public Management and Social Development · November 18, 2026 · 2 academic hours."}</p><a href={forumCertificate} download className="inline-block mt-3 text-sm font-semibold text-primary underline">{es?"Descargar certificado ↗":"Download certificate ↗"}</a></div></div>}
+        {distinctionCertificate&&<div className="mt-4 rounded-xl border border-border p-4 flex flex-wrap items-center gap-4"><a href={distinctionCertificate} target="_blank" rel="noopener noreferrer" className="shrink-0"><img src={distinctionCertificate} alt={es?"Constancia de destacada asistencia y participación en el XXV CONEIA":"Certificate of distinguished attendance and participation at the 25th CONEIA"} className="w-40 max-w-full rounded-md border border-border object-contain" loading="lazy"/></a><div className="min-w-0 flex-1"><p className="gm-mini-label">{es?"RECONOCIMIENTO":"RECOGNITION"}</p><h4 className="font-semibold">{es?"Destacada asistencia y participación · XXV CONEIA":"Distinguished attendance and participation · 25th CONEIA"}</h4><p className="text-sm text-muted-foreground mt-2">{es?"Congreso Nacional de Estudiantes de Ingeniería Agroindustrial · Ayacucho · 9 al 13 de noviembre de 2026.":"National Congress of Agroindustrial Engineering Students · Ayacucho · November 9–13, 2026."}</p><a href={distinctionCertificate} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-primary underline">{es?"Ver constancia ↗":"View certificate ↗"}</a></div></div>}
       </article>
     </div>
   </section>;
